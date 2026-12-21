@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080808;
+    color: #ffffff;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #c6a76b;
+    color: #080808;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a241b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c6a76b;
+  }
+}
+
+/* Subtle 35mm analog film grain texture */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(8) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -1%); }
+  60% { transform: translate(-1%, -2%); }
+  80% { transform: translate(1%, 2%); }
+}
+
+/* Fluted / ribbed architectural glass overlay inspired by luxury studio editorial */
+.fluted-glass {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.01) 1px,
+    rgba(0, 0, 0, 0.22) 10px,
+    rgba(0, 0, 0, 0.06) 18px,
+    rgba(198, 167, 107, 0.045) 20px,
+    rgba(0, 0, 0, 0.0) 24px
+  );
+}
+
+.fluted-glass-subtle {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(0, 0, 0, 0.14) 14px,
+    rgba(198, 167, 107, 0.025) 26px,
+    transparent 28px
+  );
+}
+
+/* Frosted dark studio glass surface */
+.glass-surface {
+  background: rgba(18, 18, 18, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-surface-gold {
+  background: rgba(16, 14, 11, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(198, 167, 107, 0.28);
+}
+
+/* Editorial hairlines */
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    rgba(198, 167, 107, 0) 0%,
+    rgba(198, 167, 107, 0.45) 50%,
+    rgba(198, 167, 107, 0) 100%
+  );
+}
+
+/* Ken Burns slow cinema drift for poster / storyboard frames */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1%, 0.5%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite alternate;
+}
+
+/* Marquee animation for studio strip */
+@keyframes cinemaMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-cinema-marquee {
+  display: flex;
+  width: max-content;
+  animation: cinemaMarquee 32s linear infinite;
+}
+
+.animate-cinema-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom cursor active on fine pointer desktops only */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button,
+  body.custom-cursor-ready input,
+  body.custom-cursor-ready textarea,
+  body.custom-cursor-ready select {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .animate-ken-burns,
+  .animate-cinema-marquee {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle gold gradient text utility */
+.text-gold-sheen {
+  background: linear-gradient(110deg, #f3e4c3 0%, #c6a76b 45%, #e5cf9f 72%, #9a7d46 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 1px solid #c6a76b;
+  outline-offset: 3px;
+}
